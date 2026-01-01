@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JARVIS AI</title>
+    <style>
+        body {
+            background: black;
+            color: cyan;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: cyan;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🤖 JARVIS AI Assistant</h1>
+    <p>Click the button and speak</p>
+    <button onclick="startJarvis()">Activate Jarvis</button>
+
+    <script>
+        const synth = window.speechSynthesis;
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+        recognition.lang = "en-US";
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            synth.speak(utterance);
+        }
+
+        function startJarvis() {
+            speak("Hello Dheeraj, I am Jarvis. How can I help you?");
+            recognition.start();
+        }
+
+        recognition.onresult = function(event) {
+            let command = event.results[0][0].transcript.toLowerCase();
+            console.log(command);
+
+            if (command.includes("hello")) {
+                speak("Hello! Nice to meet you.");
+            }
+            else if (command.includes("time")) {
+                let time = new Date().toLocaleTimeString();
+                speak("The current time is " + time);
+            }
+            else if (command.includes("date")) {
+                let date = new Date().toLocaleDateString();
+                speak("Today's date is " + date);
+            }
+            else if (command.includes("open google")) {
+                speak("Opening Google");
+                window.open("https://www.google.com");
+            }
+            else if (command.includes("open youtube")) {
+                speak("Opening YouTube");
+                window.open("https://www.youtube.com");
+            }
+            else {
+                speak("Sorry, I did not understand that command.");
+            }
+        };
+    </script>
+
+</body>
+</html>
